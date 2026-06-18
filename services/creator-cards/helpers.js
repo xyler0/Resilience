@@ -80,7 +80,10 @@ function validateBusinessFields(data) {
   const rates = data.service_rates?.rates || [];
 
   if (data.slug && !isAllowedSlug(data.slug)) {
-    throwAppError('slug may only contain letters, numbers, hyphens, and underscores', 'SPCL_VALIDATION');
+    throwAppError(
+      'slug may only contain letters, numbers, hyphens, and underscores',
+      'SPCL_VALIDATION'
+    );
   }
 
   if (accessType === 'private' && !data.access_code) {

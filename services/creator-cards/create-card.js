@@ -4,11 +4,7 @@ const { appLogger } = require('@app-core/logger');
 const CreatorCardRepository = require('@app/repository/creator-card');
 const { CreatorCardMessages } = require('@app/messages');
 const serializeCreatorCard = require('./serialize-card');
-const {
-  appendSlugSuffix,
-  createSlugBase,
-  validateBusinessFields,
-} = require('./helpers');
+const { appendSlugSuffix, createSlugBase, validateBusinessFields } = require('./helpers');
 
 const createCardSpec = `root {
   title string<trim|lengthBetween:3,100>

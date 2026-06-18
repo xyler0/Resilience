@@ -9,6 +9,17 @@ describe('serializeCreatorCard', () => {
       slug: 'george-cooks',
       creator_reference: 'crt_8f2k1m9x4p7w3q5z',
       links: [],
+      service_rates: {
+        currency: 'NGN',
+        rates: [
+          {
+            _id: 'nested-rate-id',
+            name: 'IG Story Post',
+            description: 'One story mention',
+            amount: 5000000,
+          },
+        ],
+      },
       status: 'published',
       access_type: 'private',
       access_code: 'A1B2C3',
@@ -24,6 +35,7 @@ describe('serializeCreatorCard', () => {
     });
     expect(response).not.to.have.property('_id');
     expect(response).not.to.have.property('access_code');
+    expect(response.service_rates.rates[0]).not.to.have.property('_id');
   });
 
   it('includes access_code when requested for creator-facing responses', () => {
